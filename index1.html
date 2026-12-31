@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+    radial-gradient(circle at 20% 20%, #392500, transparent 35%),
+    radial-gradient(circle at 80% 80%, #251300, transparent 35%);
+    z-index: -1;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 30px 15px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.logo {
+    color: gold;
+    letter-spacing: 5px;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+h1 {
+    margin-top: 35px;
+    font-size: clamp(28px, 6vw, 50px);
+    color: #fff0b0;
+    text-shadow: 0 0 20px gold;
+}
+
+.year {
+    font-size: clamp(85px, 20vw, 170px);
+    font-weight: bold;
+    margin: 15px 0;
+    color: #ffd700;
+    text-shadow:
+    1px 1px 0 #b8860b,
+    2px 2px 0 #a87908,
+    3px 3px 0 #8b6508,
+    4px 4px 0 #705000,
+    8px 8px 20px #ffae00,
+    0 0 40px gold;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+.subtitle {
+    color: gold;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.name-box {
+    margin: 30px auto;
+}
+
+input {
+    padding: 14px;
+    width: 75%;
+    max-width: 300px;
+    border: 1px solid gold;
+    border-radius: 10px;
+    background: #171717;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+button {
+    padding: 13px 22px;
+    margin: 10px 5px;
+    border: 1px solid gold;
+    border-radius: 25px;
+    background: linear-gradient(45deg,#9c6900,#ffd700);
+    color: black;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px gold;
+}
+
+#welcome {
+    margin: 20px;
+    color: gold;
+    font-size: 22px;
+}
+
+.card {
+    margin: 35px auto;
+    padding: 25px 15px;
+    max-width: 600px;
+    border: 1px solid gold;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#171000,#302000);
+    box-shadow: 0 0 25px #8b6500;
+}
+
+.card h2 {
+    color: gold;
+    margin-bottom: 15px;
+}
+
+#secret {
+    display: none;
+    color: #ffe8a0;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+/* NEW YEAR WISH SECTION */
+
+.wish-section {
+    margin: 40px auto;
+    padding: 28px 18px;
+    max-width: 650px;
+    border: 1px solid gold;
+    border-radius: 20px;
+    background: linear-gradient(135deg,#171000,#302000);
+    box-shadow: 0 0 25px #8b6500;
+}
+
+.wish-section h2 {
+    color: gold;
+    margin-bottom: 15px;
+}
+
+#wishText {
+    color: #ffe8a0;
+    font-size: 19px;
+    line-height: 1.8;
+    min-height: 85px;
+    margin: 18px auto;
+}
+
+.footer {
+    margin: 50px 0 20px;
+    color: #c7a64c;
+    font-size: 13px;
+    line-height: 2;
+}
+
+@media(max-width:500px) {
+    input {
+        width: 90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+    <div class="logo">
+        ✨ SPECIAL CELEBRATION ✨
+    </div>
+
+    <h1>HAPPY NEW YEAR</h1>
+
+    <div class="year">2027</div>
+
+    <div class="subtitle">
+        ✨ New Dreams • New Hopes • New Beginnings ✨
+    </div>
+
+    <!-- NAME PERSONALIZATION -->
+
+    <div class="name-box">
+
+        <h2 style="color:gold;margin-bottom:15px;">
+            Make Your Own Greeting
+        </h2>
+
+        <input
+        type="text"
+        id="username"
+        placeholder="Enter Your Name"
+        maxlength="30">
+
+        <br>
+
+        <button onclick="greet()">
+            Create My Greeting ✨
+        </button>
+
+        <div id="welcome">
+            Welcome to 2027!
+        </div>
+
+    </div>
+
+    <!-- SURPRISE CARD -->
+
+    <div class="card">
+
+        <h2>🎁 A Special Surprise For You</h2>
+
+        <p>Something special is waiting for you...</p>
+
+        <button onclick="showSurprise()">
+            OPEN SURPRISE
+        </button>
+
+        <div id="secret">
+            🎉 Happy New Year 2027! 🎉
+            <br><br>
+            Believe in your dreams.
+            <br>
+            Work hard for your goals.
+            <br>
+            Learn something new every day.
+            <br>
+            Make this year unforgettable! ❤️
+        </div>
+
+    </div>
+
+    <!-- NEW YEAR WISH GENERATOR -->
+
+    <div class="wish-section">
+
+        <h2>💌 A Special New Year Wish For You</h2>
+
+        <p style="color:#ddd;">
+            Click the button and get a beautiful wish for 2027!
+        </p>
+
+        <div id="wishText">
+            ✨ May 2027 bring happiness, success and beautiful surprises into your life! ✨
+        </div>
+
+        <button onclick="showWish()">
+            Get Another Wish 💖
+        </button>
+
+    </div>
+
+    <!-- NEW YEAR RESOLUTION -->
+
+    <div class="card">
+
+        <h2>🌟 Our New Year Resolution</h2>
+
+        <p style="line-height:2;color:#eee;">
+            Learn More.<br>
+            Create More.<br>
+            Innovate More.<br>
+            Achieve More!
+        </p>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        ✨ NEW YEAR • NEW INNOVATION • NEW SUCCESS ✨
+
+        <br><br>
+
+        Created with ❤️ using HTML, CSS & JavaScript
+
+        <br>
+
+        Technical Club | 2027
+
+    </div>
+
+</div>
+
+<script>
+
+/* 1. NAME PERSONALIZATION */
+
+function greet() {
+
+    let name = document.getElementById("username").value.trim();
+
+    if(name === "") {
+        alert("Please enter your name!");
+        return;
+    }
+
+    document.getElementById("welcome").textContent =
+    "🎊 Happy New Year, " + name + "! 🎊";
+
+}
+
+/* 2. SURPRISE MESSAGE */
+
+function showSurprise() {
+
+    let secret = document.getElementById("secret");
+
+    if(secret.style.display === "block") {
+        secret.style.display = "none";
+    }
+    else {
+        secret.style.display = "block";
+    }
+
+}
+
+/* 3. NEW YEAR WISH GENERATOR */
+
+const wishes = [
+    "🌟 May your dreams become plans and your plans become achievements in 2027!",
+    "💖 Wishing you 365 days of happiness, good health and success!",
+    "🎉 May every new day of 2027 bring you a new reason to smile!",
+    "✨ Believe in yourself, keep learning and make this year amazing!",
+    "🌈 May your life shine brighter than the fireworks this New Year!",
+    "🚀 New year, new opportunities, new achievements. Make 2027 yours!"
+];
+
+let lastWish = -1;
+
+function showWish() {
+
+    let index;
+
+    do {
+        index = Math.floor(Math.random() * wishes.length);
+    } while (index === lastWish);
+
+    lastWish = index;
+
+    document.getElementById("wishText").textContent =
+    wishes[index];
+
+}
+
+/* 4. FIREWORKS ANIMATION */
+
+const canvas = document.getElementById("fireworks");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+}
+
+resizeCanvas();
+
+window.addEventListener("resize",resizeCanvas);
+
+function createFirework() {
+
+    let x = Math.random() * canvas.width;
+
+    let y = Math.random() * canvas.height * 0.65;
+
+    let colors = [
+        "gold",
+        "orange",
+        "#ff55cc",
+        "#55ddff",
+        "#ffffff"
+    ];
+
+    let color = colors[
+        Math.floor(Math.random() * colors.length)
+    ];
+
+    for(let i=0; i<45; i++) {
+
+        let angle = Math.PI * 2 * i / 45;
+
+        let speed = 1 + Math.random() * 4;
+
+        particles.push({
+
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            life: 60,
+
+            color: color
+
+        });
+
+    }
+
+}
+
+function animate() {
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(function(particle) {
+
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        particle.vy += 0.025;
+
+        particle.life--;
+
+        ctx.globalAlpha = Math.max(0,particle.life / 60);
+
+        ctx.fillStyle = particle.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            2.5,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+    });
+
+    ctx.globalAlpha = 1;
+
+    particles = particles.filter(function(p) {
+        return p.life > 0;
+    });
+
+    requestAnimationFrame(animate);
+
+}
+
+setInterval(createFirework,900);
+
+animate();
+
+</script>
+
+</body>
+</html>
